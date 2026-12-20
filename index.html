@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isha Mahuvakar | Data Scientist</title>
+<meta name="description" content="Isha Mahuvakar, data scientist with a physics background. Probabilistic modelling, uncertainty quantification and deep learning, from astrophysics research to industry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0c1326;      /* sky */
+    --deep:#111a31;       /* panels */
+    --rule:#263150;       /* hairlines */
+    --faint:#1a2442;      /* chart grid */
+    --starlight:#ebe8df;  /* primary text */
+    --dust:#9aa2b8;       /* secondary text */
+    --rigel:#a9c8ff;      /* blue-white star: links, paths */
+    --betelgeuse:#f1b98a; /* red giant: results, current */
+    --serif:"Spectral", Georgia, serif;
+    --sans:"Spectral", Georgia, serif;
+    --gutter:clamp(1.25rem,4vw,3rem);
+    --max:72rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--night);color:var(--starlight);font-family:var(--serif);
+    font-size:1.0625rem;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
+  a{color:var(--rigel);text-underline-offset:.2em;text-decoration-thickness:1px}
+  a:hover{color:var(--starlight)}
+  :focus-visible{outline:2px solid var(--rigel);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--starlight);color:var(--night);padding:.5rem 1rem;font-family:var(--sans)}
+  .skip:focus{left:1rem;top:1rem;z-index:10}
+  h1,h2,h3,p,ul{margin:0}
+  .container{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+  /* ---------- nav ---------- */
+  header.top{position:absolute;inset:0 0 auto 0;z-index:3}
+  header.top .container{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding-top:1.4rem;padding-bottom:1.4rem;font-family:var(--sans);font-size:.95rem}
+  header.top nav{display:flex;gap:clamp(.9rem,2.2vw,1.75rem)}
+  header.top nav a{color:var(--dust);text-decoration:none}
+  header.top nav a:hover{color:var(--starlight)}
+
+  /* ---------- hero ---------- */
+  .hero{overflow:hidden;border-bottom:1px solid var(--rule);background:radial-gradient(ellipse 60% 70% at 75% 40%, #18224080 0%, transparent 70%)}
+  #sky{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+  header.top,.hero,main,footer{position:relative;z-index:1}
+  .hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center;
+    min-height:min(44rem,86svh);padding-top:6rem;padding-bottom:3.5rem}
+  .hero h1{font-weight:300;font-size:clamp(3rem,6.6vw,5.75rem);line-height:.98;letter-spacing:-.02em;margin-bottom:1.25rem}
+  .hero h1 span{display:block}
+  .role{font-family:var(--sans);font-size:1.05rem;color:var(--rigel);margin-bottom:1.25rem}
+  .lede{font-size:clamp(1.2rem,1.9vw,1.45rem);line-height:1.5;max-width:30ch;margin-bottom:.75rem}
+  .summary{color:var(--dust);max-width:44ch;margin-bottom:2rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem;font-family:var(--sans);font-size:.95rem}
+  .btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--rule);color:var(--starlight);text-decoration:none;border-radius:999px;background:#0c1326b3}
+  .btn:hover{border-color:var(--rigel);color:var(--starlight)}
+  .btn.primary{background:var(--starlight);color:var(--night);border-color:var(--starlight)}
+  .btn.primary:hover{background:var(--rigel);border-color:var(--rigel)}
+
+  /* career constellation */
+  .chart{width:100%;height:auto;overflow:visible}
+  .chart .path{fill:none;stroke:var(--rigel);stroke-opacity:.45;stroke-width:1.2}
+  .chart .grid{fill:none;stroke:var(--faint);stroke-width:1}
+  .chart .glow{fill:url(#glow)}
+  .chart .core{fill:#fff}
+  .chart .now .core{fill:var(--betelgeuse)}
+  .chart .now .glow{fill:url(#glowWarm)}
+  .chart .name{font-family:var(--serif);font-style:italic;font-size:17px;fill:var(--starlight)}
+  .chart .when{font-family:var(--sans);font-size:12.5px;fill:var(--dust)}
+  .chart figcaption{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .chart .path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.6s ease-out .3s forwards}
+    .chart .star{opacity:0;animation:appear .5s ease-out forwards;animation-delay:calc(.3s + var(--i) * .55s)}
+  }
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes appear{to{opacity:1}}
+
+  /* ---------- sections: one grid for all ---------- */
+  .section{padding:4.5rem 0;border-bottom:1px solid var(--rule)}
+  .section .container{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem 3rem}
+  .section h2{font-weight:400;font-size:1.9rem;line-height:1.15;letter-spacing:-.01em}
+  .section h2 small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--dust);letter-spacing:0;margin-top:.5rem;font-weight:400}
+  h3{font-weight:500;font-size:1.25rem;line-height:1.3}
+  .mini{display:block;width:100%;max-width:11rem;height:auto;margin-top:2.25rem;overflow:visible}
+  .mini line{stroke:var(--rigel);stroke-opacity:.32;stroke-width:1}
+  .mini .s{fill:#fff}
+  .mini .halo{fill:url(#miniGlow)}
+  .mini text{font-family:var(--serif);font-style:italic;font-size:13px;fill:var(--dust)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem}
+  .about p+p{margin-top:1rem}
+  .facts{border-left:1px solid var(--rule);padding-left:1.75rem;display:grid;gap:1rem;align-content:start}
+  .facts dt{font-family:var(--sans);font-size:.85rem;color:var(--dust)}
+  .facts dd{margin:0}
+  .facts dl{margin:0;display:contents}
+
+  /* experience timeline */
+  .timeline{list-style:none;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:.35rem;top:.6rem;bottom:.6rem;width:1px;background:var(--rule)}
+  .timeline>li{position:relative;padding-left:2.25rem}
+  .timeline>li+li{margin-top:2.75rem}
+  .timeline>li::before{content:"";position:absolute;left:0;top:.45rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--rigel);box-shadow:0 0 10px 2px #a9c8ff66}
+  .timeline>li.current::before{background:var(--betelgeuse);box-shadow:0 0 10px 2px #f1b98a66}
+  .entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.15rem}
+  .dates{font-family:var(--sans);font-size:.9rem;color:var(--dust);white-space:nowrap}
+  .org{color:var(--rigel);font-style:italic;margin-bottom:.75rem}
+  .points{padding-left:1.1rem}
+  .points li{margin-bottom:.4rem}
+  .note{color:var(--dust);font-size:.95rem;margin-top:.5rem}
+
+  /* projects */
+  .plates{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+  .plate{background:#111a31e6;border:1px solid var(--rule);border-radius:6px;padding:1.5rem;display:flex;flex-direction:column}
+  .plate h3{margin-bottom:.6rem}
+  .plate p{color:var(--starlight);flex:1}
+  .metrics{display:flex;flex-wrap:wrap;gap:1.5rem;margin:1.1rem 0 1.1rem;padding:1rem 0 0;border-top:1px solid var(--rule)}
+  .metric b{display:block;font-weight:400;font-size:1.6rem;line-height:1.1;color:var(--betelgeuse)}
+  .metric span{font-family:var(--sans);font-size:.8rem;color:var(--dust)}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0 0 1rem;font-family:var(--sans);font-size:.8rem}
+  .tags li{color:var(--dust);border:1px solid var(--rule);border-radius:999px;padding:.1rem .65rem}
+  .plate>a{font-family:var(--sans);font-size:.9rem}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem 2.5rem;align-items:start}
+  .skills h3{font-weight:500;font-size:1rem;color:var(--rigel);margin-bottom:.35rem}
+  .timeline.compact>li{padding-left:1.75rem}
+  .timeline.compact>li+li{margin-top:1.6rem}
+  .timeline.compact>li::before{width:.6rem;height:.6rem;top:.5rem;left:.06rem}
+  .timeline.compact::before{left:.35rem}
+
+  /* education + research plates */
+  .plates.three{grid-template-columns:repeat(3,1fr)}
+  .plate.info p{flex:none}
+  .plate.info .dates{margin-bottom:.4rem}
+  .plate.info .org{margin-bottom:.6rem}
+  .plate.info .points{margin:0}
+  .plate .gpa{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--rule);color:var(--betelgeuse)}
+  .plate.info .gpa{margin-top:auto}
+
+  /* awards */
+  .honours{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;align-items:start}
+  .honours h3{font-size:1.05rem;color:var(--rigel);margin-bottom:1rem}
+  .honours .entry-head{flex-wrap:nowrap;align-items:baseline}
+  .honours .entry-head>span:first-child{flex:1}
+
+  /* contact */
+  .contact p{font-size:1.2rem;max-width:38ch;margin-bottom:1.75rem}
+  footer .container{padding-top:1.75rem;padding-bottom:1.75rem;color:var(--dust);font-family:var(--sans);font-size:.85rem}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero .container{grid-template-columns:1fr;padding-top:5.5rem;gap:1rem}
+    .hero .chart{order:-1;max-width:26rem}
+    .section .container{grid-template-columns:1fr}
+    .mini{display:none}
+    .about,.plates,.honours{grid-template-columns:1fr}
+    .skills{grid-template-columns:repeat(2,1fr)}
+    .plates.three{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    header.top nav{display:none}
+    .skills{grid-template-columns:1fr}
+    .facts{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.25rem}
+    .section{padding:3.5rem 0}
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="top">
+  <div class="container">
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#research">Earlier research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <div>
+      <h1><span>Isha</span><span>Mahuvakar</span></h1>
+      <p class="role">Data Scientist</p>
+      <p class="lede">I build models I can explain, starting from the math.</p>
+      <p class="summary">2+ years of experience in probabilistic modelling and numerical methods, building reliable, maintainable machine learning and deep learning pipelines.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:ishamahuvakar1428@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/isha-mahuvakar/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/isha-m63" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <figure class="chart" style="margin:0">
+      <svg class="chart" viewBox="0 0 560 460" role="img" aria-labelledby="chartTitle">
+        <title id="chartTitle">My path so far: BSc Physics 2017 to 2020, MSc Physics 2021 to 2023, astrophysics research 2024 to 2026, Data Scientist from 2026.</title>
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#a9c8ff" stop-opacity=".55"/><stop offset="1" stop-color="#a9c8ff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowWarm"><stop offset="0" stop-color="#f1b98a" stop-opacity=".6"/><stop offset="1" stop-color="#f1b98a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- atlas grid -->
+        <path class="grid" d="M0 115 Q280 85 560 115 M0 230 Q280 200 560 230 M0 345 Q280 315 560 345"/>
+        <path class="grid" d="M140 0 Q120 230 140 460 M280 0 Q270 230 280 460 M420 0 Q430 230 420 460"/>
+        <!-- path in order -->
+        <polyline class="path" style="--len:600" points="70,380 175,285 300,320 490,80"/>
+        <g class="star" style="--i:0"><circle class="glow" cx="70" cy="380" r="16"/><circle class="core" cx="70" cy="380" r="3"/>
+          <text class="name" x="88" y="405">BSc Physics</text><text class="when" x="88" y="423">2017 – 2020</text></g>
+        <g class="star" style="--i:1"><circle class="glow" cx="175" cy="285" r="16"/><circle class="core" cx="175" cy="285" r="3"/>
+          <text class="name" x="80" y="250">MSc Physics</text><text class="when" x="80" y="268">2021 – 2023</text></g>
+        <g class="star" style="--i:2"><circle class="glow" cx="300" cy="320" r="18"/><circle class="core" cx="300" cy="320" r="3.4"/>
+          <text class="name" x="318" y="345">Astrophysics research</text><text class="when" x="318" y="363">2024 – 2026</text></g>
+        <g class="star now" style="--i:3"><circle class="glow" cx="490" cy="80" r="24"/><circle class="core" cx="490" cy="80" r="4.2"/>
+          <text class="name" x="472" y="42" text-anchor="end">Data Scientist</text><text class="when" x="472" y="60" text-anchor="end">2026 – now</text></g>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <section id="about" class="section">
+    <div class="container">
+      <div class="side"><h2>About</h2><svg class="mini" data-c="Delphinus" aria-hidden="true"></svg></div>
+      <div class="about">
+        <div>
+          <p>I trained as a physicist and spent two years in astrophysics research, building neural networks that estimate physical parameters along with their uncertainty and checking them against Bayesian MCMC. That work taught me to care as much about how reliable a prediction is as about the prediction itself.</p>
+          <p>Today I work as a data scientist on sensor data from energy-storage systems. In my own projects I explore probabilistic modelling, uncertainty quantification and the mathematics behind methods like Robust PCA, and I write tests and reproducible pipelines along the way.</p>
+          <p>I enjoy the people side of the work too, from sitting with clients to understand their problem, to coordinating with teams across functions and turning what I learn into analyses people can act on.</p>
+        </div>
+        <dl class="facts">
+          <dt>Currently</dt><dd>Associate Data Scientist at Datakriti.ai</dd>
+          <dt>Education</dt><dd>MSc Data Science and MSc Physics</dd>
+          <dt>Location</dt><dd>India, open to remote roles</dd>
+          <dt>Building now</dt><dd>LLM and RAG applications</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="side"><h2>Experience</h2><svg class="mini" data-c="Cassiopeia" aria-hidden="true"></svg></div>
+      <ul class="timeline">
+        <li class="current">
+          <div class="entry-head"><h3>Associate Data Scientist</h3><span class="dates">Aug 2026 – present</span></div>
+          <p class="org">Datakriti.ai</p>
+          <ul class="points">
+            <li>Owned a data-quality feature end to end, turning stakeholder pain points into an automated validation and reporting pipeline.</li>
+            <li>Worked with clients to understand their operational challenges, then built analysis pipelines that flag underperforming energy-storage assets.</li>
+            <li>Coordinated an on-site data collection engagement with client-side stakeholders and the internal team, getting usable data to the team weeks sooner.</li>
+            <li>Built a configurable workflow that brings existing analysis scripts together to produce reports end to end.</li>
+            <li>Wrote and ran test suites for shared library code to keep the team's data processing reliable.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="entry-head"><h3>Project Associate, astrophysics research</h3><span class="dates">Apr 2024 – Apr 2026</span></div>
+          <p class="org">Ahmedabad University</p>
+          <ul class="points">
+            <li>Developed uncertainty-aware neural networks (heteroscedastic regression) for astrophysical parameter estimation, validated against Bayesian MCMC.</li>
+            <li>Built end-to-end pipelines for synthetic data generation, noise modelling, preprocessing, uncertainty quantification and evaluation (χ² and Euclidean distance metrics).</li>
+            <li>Modelled wave dark matter dynamics at galactic scales with numerical methods.</li>
+            <li>Research areas: likelihood-free inference, deep learning and numerical methods for dark matter studies.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="side"><h2>Projects<small>Code for each is on GitHub</small></h2><svg class="mini" data-c="Cepheus" aria-hidden="true"></svg></div>
+      <div class="plates">
+        <article class="plate">
+          <h3>Turbofan engine life: Gaussian process vs conformal prediction</h3>
+          <p>Predicts how many cycles a jet engine has left from NASA C-MAPSS sensor data, and puts a calibrated uncertainty interval around each prediction with split conformal prediction. The framework also caught a miscalibrated baseline (SVR, 89% coverage).</p>
+          <div class="metrics">
+            <div class="metric"><b>0.83</b><span>R² (XGBoost)</span></div>
+            <div class="metric"><b>92%</b><span>coverage, 90% target</span></div>
+            <div class="metric"><b>62.4</b><span>avg interval, cycles</span></div>
+          </div>
+          <ul class="tags"><li>XGBoost</li><li>Gaussian process</li><li>Conformal prediction</li><li>MLflow</li><li>DVC</li></ul>
+          <a href="https://github.com/isha-m63/03_Remaining_Useful_Life_Prediction" target="_blank" rel="noopener">View code</a>
+        </article>
+        <article class="plate">
+          <h3>Short-term air quality forecasting</h3>
+          <p>Compares an LSTM, a Neural ODE and a physics-informed neural network for forecasting CO, NOx and NO₂ up to three hours ahead, using 9,357 hourly sensor and weather observations. The Neural ODE gave the best CO predictions.</p>
+          <div class="metrics">
+            <div class="metric"><b>0.87</b><span>R², LSTM</span></div>
+            <div class="metric"><b>0.84</b><span>R², Neural ODE</span></div>
+            <div class="metric"><b>0.26</b><span>CO MAE, Neural ODE</span></div>
+          </div>
+          <ul class="tags"><li>PyTorch</li><li>Neural ODE</li><li>PINN</li><li>Time series</li></ul>
+          <a href="https://github.com/isha-m63/04_Deep_Learning_Based_Pollutant_Forecasting" target="_blank" rel="noopener">View code</a>
+        </article>
+        <article class="plate">
+          <h3>Video background separation with Robust PCA</h3>
+          <p>Robust PCA written from scratch, solved with the inexact augmented Lagrangian method, and benchmarked against SVD and PCA on the BMC 2012 dataset and real surveillance video.</p>
+          <div class="metrics">
+            <div class="metric"><b>45.65 dB</b><span>PSNR</span></div>
+            <div class="metric"><b>0.997</b><span>SSIM</span></div>
+          </div>
+          <ul class="tags"><li>Robust PCA</li><li>Convex optimisation</li><li>NumPy</li><li>OpenCV</li></ul>
+          <a href="https://github.com/isha-m63/01_Robust_PCA_Video_Decomposition" target="_blank" rel="noopener">View code</a>
+        </article>
+        <article class="plate">
+          <h3>Image reconstruction by matrix completion</h3>
+          <p>Rebuilds images from a fraction of their pixels using an ADMM solver with singular value thresholding, written from scratch with unit tests, and validated on the Shepp–Logan phantom and natural images.</p>
+          <div class="metrics">
+            <div class="metric"><b>22 dB</b><span>PSNR</span></div>
+            <div class="metric"><b>&lt;210</b><span>iterations to converge</span></div>
+          </div>
+          <ul class="tags"><li>Low-rank recovery</li><li>ADMM</li><li>NumPy</li><li>pytest</li></ul>
+          <a href="https://github.com/isha-m63/02_Matrix_Completion_Image_Reconstruction" target="_blank" rel="noopener">View code</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="side"><h2>Skills</h2><svg class="mini" data-c="Aquila" aria-hidden="true"></svg></div>
+      <div class="skills">
+        <ul class="timeline compact">
+          <li><h3>Machine learning and statistics</h3><p>Regression, classification, time-series forecasting, probabilistic modelling, uncertainty quantification (conformal prediction, Gaussian processes), Bayesian inference and MCMC, likelihood-free inference</p></li>
+          <li><h3>Data and scientific computing</h3><p>Python, SQL, C, Pandas, NumPy, SciPy, scikit-learn, XGBoost, Matplotlib, AstroPy, HEASoft, BRATS, numerical methods, HPC, LaTeX</p></li>
+        </ul>
+        <ul class="timeline compact">
+          <li><h3>Deep learning</h3><p>PyTorch, TensorFlow, Keras, LSTMs, Neural ODEs, physics-informed neural networks, computer vision with OpenCV</p></li>
+          <li><h3>MLOps and deployment</h3><p>MLflow, DVC, Docker, FastAPI, Streamlit, pytest, Git and GitHub</p></li>
+        </ul>
+        <ul class="timeline compact">
+          <li><h3>LLMs and RAG</h3><p>RAG pipelines (chunking, BM25 retrieval), retrieval evaluation, local LLMs with Ollama, LLM services with FastAPI and Pydantic</p></li>
+          <li><h3>Working with people</h3><p>Requirements gathering, client collaboration, cross-functional coordination, solution validation, technical communication</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="container">
+      <div class="side"><h2>Education</h2><svg class="mini" data-c="Cygnus" aria-hidden="true"></svg></div>
+      <div class="plates three">
+        <article class="plate info"><span class="dates">2024 – 2026</span><h3>MSc Data Science (distance education)</h3><p class="org">Chandigarh University</p><p class="gpa">CGPA 7.78 / 10</p></article>
+        <article class="plate info"><span class="dates">2021 – 2023</span><h3>MSc Physics</h3><p class="org">Gujarat University</p><p class="gpa">CGPA 7.3 / 10</p></article>
+        <article class="plate info"><span class="dates">2017 – 2020</span><h3>BSc Physics</h3><p class="org">Gujarat University</p><p class="gpa">CGPA 7.62 / 10</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards" class="section">
+    <div class="container">
+      <div class="side"><h2>Awards and workshops</h2><svg class="mini" data-c="Auriga" aria-hidden="true"></svg></div>
+      <div class="honours">
+        <div>
+          <h3>Awards</h3>
+          <ul class="timeline compact">
+            <li><div class="entry-head"><span>Gold medal for undergraduate research project, St. Xavier's College</span><span class="dates">2019</span></div></li>
+            <li><div class="entry-head"><span>First prize, poster competition, CHARUSAT</span><span class="dates">2018, 2019</span></div></li>
+            <li><div class="entry-head"><span>Poster presentation, Gujarat Science Congress</span><span class="dates">2019</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Workshops</h3>
+          <ul class="timeline compact">
+            <li><div class="entry-head"><span>High Performance Computing for Computational Fluid Dynamics, IIT Bombay</span><span class="dates">2022</span></div></li>
+            <li><div class="entry-head"><span>Geoprocessing using Python, Indian Institute of Remote Sensing</span><span class="dates">2022</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="section">
+    <div class="container">
+      <div class="side"><h2>Earlier research</h2><svg class="mini" data-c="Andromeda" aria-hidden="true"></svg></div>
+      <div class="plates">
+        <article class="plate info">
+          <span class="dates">2023</span>
+          <h3>Final semester training project</h3>
+          <p class="org">Physical Research Laboratory (PRL), Ahmedabad</p>
+          <ul class="points">
+            <li>Modelled the spectral energy distributions of two remnant radio galaxies (NGC 1534 and Blob 1) and estimated their ages using Broadband Radio Astronomy Tools (BRATS).</li>
+            <li>X-ray spectral and timing analysis of Narrow-line Seyfert 1 active galactic nuclei, from data reduction to modelling, using AstroSat, NuSTAR and XMM-Newton observations.</li>
+          </ul>
+        </article>
+        <article class="plate info">
+          <span class="dates">May – Jul 2022</span>
+          <h3>Summer intern</h3>
+          <p class="org">Physical Research Laboratory (PRL), Ahmedabad</p>
+          <ul class="points">
+            <li>Characterised an optical interference filter under temperature changes, imaging it with a CCD-based daytime airglow photometer and analysing the images in Python (AstroPy, NumPy, Pandas).</li>
+            <li>Studied airglow emissions, the equatorial ionisation anomaly and dayglow instruments.</li>
+          </ul>
+        </article>
+        <article class="plate info">
+          <span class="dates">Jul – Oct 2022</span>
+          <h3>Postgraduate research project</h3>
+          <p class="org">Gujarat University, Ahmedabad</p>
+          <ul class="points">
+            <li>Synthesised bismuth ferrites by the sol-gel method and analysed XRD data to estimate structural parameters and the effect of temperature on synthesis.</li>
+          </ul>
+        </article>
+        <article class="plate info">
+          <span class="dates">2017 – 2019</span>
+          <h3>Undergraduate research project</h3>
+          <p class="org">St. Xavier's College (Autonomous), Ahmedabad</p>
+          <ul class="points">
+            <li>Measured seasonal variation in aerosol optical depth over Ahmedabad and Gandhinagar with a sun photometer, and studied its wavelength dependence. Awarded a gold medal.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="side"><h2>Contact</h2><svg class="mini" data-c="Crux" aria-hidden="true"></svg></div>
+      <div>
+        <p>The quickest way to reach me is email. I'm happy to talk about roles, projects or anything at the intersection of AI and physics.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:ishamahuvakar1428@gmail.com">ishamahuvakar1428@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/isha-mahuvakar/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/isha-m63" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container">© 2026 Isha Mahuvakar</div></footer>
+
+<script>
+(function(){
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed, stars = [], W = 0, H = 0;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const colours = ['235,232,223','235,232,223','235,232,223','169,200,255','241,185,138'];
+
+  function build(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    seed = 1428; stars = [];
+    const n = Math.round(W * H / 2400);
+    for (let i = 0; i < n; i++){
+      const big = rand() < .05;
+      stars.push({x:rand()*W, y:rand()*H, r: big ? 1 + rand()*.8 : .3 + rand()*.7,
+        c: colours[Math.floor(rand()*colours.length)], a:.3 + rand()*.6, tw:rand()*6.3, sp:.4 + rand()});
+    }
+  }
+  function draw(t){
+    const s = t / 1000;
+    ctx.clearRect(0,0,W,H);
+    for (const st of stars){
+      const a = reduce ? st.a : st.a * (.75 + .25 * Math.sin(st.tw + s * st.sp));
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832);
+      ctx.fillStyle = `rgba(${st.c},${a})`; ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  // Real constellations, drawn faintly beside each section heading
+  const C = {
+    'Delphinus':  {p:[[90,70,1.3],[120,48],[152,72],[120,98],[58,152]], e:[[0,1],[1,2],[2,3],[3,0],[0,4]]},
+    'Cassiopeia': {p:[[14,62],[58,112],[100,72],[144,124],[186,52]], e:[[0,1],[1,2],[2,3],[3,4]]},
+    'Andromeda':  {p:[[18,168,1.5],[66,134],[112,104],[176,58,1.3],[98,62],[86,24]], e:[[0,1],[1,2],[2,3],[2,4],[4,5]]},
+    'Cepheus':    {p:[[40,162,1.4],[66,92],[108,20],[160,80],[146,164]], e:[[0,1],[1,2],[2,3],[3,4],[4,0],[1,3]]},
+    'Aquila':     {p:[[36,40],[90,56],[104,78,1.7],[118,100],[60,150],[172,146]], e:[[0,1],[1,2],[2,3],[3,5],[2,4]]},
+    'Cygnus':     {p:[[100,16,1.5],[100,88],[100,182],[34,66],[166,112]], e:[[0,1],[1,2],[3,1],[1,4]]},
+    'Auriga':     {p:[[56,40,1.8],[140,28],[168,108],[122,176],[32,128]], e:[[0,1],[1,2],[2,3],[3,4],[4,0]]},
+    'Crux':       {p:[[100,22,1.3,'w'],[100,182,1.6,'b'],[38,96,1.4],[158,84],[126,134,.8]], e:[[0,1],[2,3]]}
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a) => { const x = document.createElementNS(NS, n); for (const k in a) x.setAttribute(k, a[k]); return x; };
+  const defs = el('svg', {width:0, height:0, style:'position:absolute'});
+  defs.innerHTML = '<defs><radialGradient id="miniGlow"><stop offset="0" stop-color="#a9c8ff" stop-opacity=".5"/><stop offset="1" stop-color="#a9c8ff" stop-opacity="0"/></radialGradient></defs>';
+  document.body.appendChild(defs);
+  document.querySelectorAll('svg.mini').forEach(svg => {
+    const c = C[svg.dataset.c]; if (!c) return;
+    svg.setAttribute('viewBox', '0 0 200 215');
+    c.e.forEach(([a,b]) => svg.appendChild(el('line', {x1:c.p[a][0], y1:c.p[a][1], x2:c.p[b][0], y2:c.p[b][1]})));
+    c.p.forEach(([x,y,m=1,t]) => {
+      svg.appendChild(el('circle', {class:'halo', cx:x, cy:y, r:9*m}));
+      const s = el('circle', {class:'s', cx:x, cy:y, r:2*m});
+      if (t === 'w') s.setAttribute('style','fill:#f1b98a');
+      if (t === 'b') s.setAttribute('style','fill:#cfe0ff');
+      svg.appendChild(s);
+    });
+    const label = el('text', {x:0, y:210}); label.textContent = svg.dataset.c; svg.appendChild(label);
+  });
+
+  build(); requestAnimationFrame(draw);
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (reduce) requestAnimationFrame(draw); }, 150); });
+})();
+</script>
+</body>
+</html>
